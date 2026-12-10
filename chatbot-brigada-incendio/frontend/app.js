@@ -2,7 +2,7 @@
  * Cliente do chat.
  * Ajuste API_URL para a URL pública do serviço Flask no Render.
  */
-const API_URL = "http://127.0.0.1:5000/api/chat";
+const API_URL = "https://chatbot-brigada-de-incendio.onrender.com";
 
 // Referências aos elementos da interface.
 const form = document.getElementById("chat-form");
@@ -22,7 +22,7 @@ let isSending = false;
  * Se as bibliotecas externas não carregarem, exibe texto puro com segurança.
  */
 function renderSafeMarkdown(text) {
-  if (window.marked && window.DOMPurify) {
+  if (window.marked && window.DOMPurify) {""
     const rawHtml = window.marked.parse(text, {
       breaks: true,
       gfm: true
