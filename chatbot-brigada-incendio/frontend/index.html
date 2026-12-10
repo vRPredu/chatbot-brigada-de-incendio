@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#a51d24">
+  <meta name="description" content="Assistente de segurança contra incêndio e brigada de incêndio.">
+  <title>Brigada | Assistente de Segurança</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Marked converte Markdown; DOMPurify remove HTML perigoso antes de inserir no DOM. -->
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">✚</div>
+        <div>
+          <p class="eyebrow">SEGURANÇA E PREVENÇÃO</p>
+          <h1>Assistente da Brigada</h1>
+        </div>
+      </div>
+      <span class="status"><span class="status-dot"></span> Assistente disponível</span>
+    </header>
+
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="intro-copy">
+        <span class="alert-label">PREVENÇÃO • ORIENTAÇÃO • PROTEÇÃO</span>
+        <h2 id="intro-title">Segurança começa com informação.</h2>
+        <p>Tire dúvidas sobre brigada de incêndio, prevenção, equipamentos e procedimentos de segurança.</p>
+      </div>
+      <div class="intro-symbol" aria-hidden="true">!</div>
+    </section>
+
+    <section class="chat-panel" aria-label="Conversa com o assistente">
+      <div class="chat-heading">
+        <div>
+          <h2>Conversa</h2>
+          <p>Faça sua pergunta sobre segurança contra incêndio.</p>
+        </div>
+        <button id="clear-chat" class="clear-button" type="button">Limpar conversa</button>
+      </div>
+
+      <div id="messages" class="messages" aria-live="polite" aria-relevant="additions">
+        <article class="message assistant-message">
+          <div class="avatar">B</div>
+          <div class="message-content">
+            <span class="sender">Assistente da Brigada</span>
+            <div class="bubble">
+              Olá! Posso ajudar com dúvidas sobre brigada de incêndio, prevenção,
+              equipamentos e segurança contra incêndio. Como posso ajudar?
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <form id="chat-form" class="composer">
+        <label class="sr-only" for="message-input">Digite sua pergunta</label>
+        <textarea id="message-input" rows="1" maxlength="5000"
+          placeholder="Digite sua pergunta sobre segurança contra incêndio..." required></textarea>
+        <button id="send-button" type="submit" aria-label="Enviar mensagem">
+          <span>Enviar</span><span aria-hidden="true">➤</span>
+        </button>
+      </form>
+      <div class="composer-meta">
+        <span>Não compartilhe senhas ou dados pessoais.</span>
+        <span id="char-count">0 / 5000</span>
+      </div>
+    </section>
+
+    <footer class="disclaimer">
+      <strong>Em caso de emergência:</strong> não espere uma resposta do chatbot.
+      Acione o alarme, siga o plano de emergência e ligue 193 para o Corpo de Bombeiros.
+      Evacue pela rota segura e não utilize elevadores.
+    </footer>
+  </main>
+</body>
+</html>
