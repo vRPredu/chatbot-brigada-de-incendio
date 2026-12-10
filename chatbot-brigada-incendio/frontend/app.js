@@ -2,7 +2,7 @@
  * Cliente do chat.
  * Ajuste API_URL para a URL pública do serviço Flask no Render.
  */
-const API_URL = "https://chatbot-brigada-de-incendio.onrender.com";
+const API_URL = "https://chatbot-brigada-de-incendio.onrender.com/api/chat";
 
 // Referências aos elementos da interface.
 const form = document.getElementById("chat-form");
